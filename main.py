@@ -1186,11 +1186,17 @@ class MainWindow(QMainWindow):
                 priority=90,
             ))
 
-        return Privatiser(
+        p = Privatiser(
             enabled_categories=enabled,
             allowlist=allowlist,
             extra_patterns=extra or None,
         )
+        # The library's "identifiers" group only covers UUIDs; its keyword-based
+        # "identifier" handlers (hostname=..., name: ...) belong to no group and
+        # are therefore always on. Tie them to the Generic Identifiers checkbox.
+        if not enabled.get("identifiers", True):
+            p._handlers = [h for h in p._handlers if h.category != "identifier"]
+        return p
 
     def _merge_mapping(self, new_mapping: dict) -> None:
         """Append new_mapping entries into self._mapping, skipping already-known originals."""
