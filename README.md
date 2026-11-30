@@ -20,7 +20,7 @@ cd privatiser-qt6
 
 python3 -m venv .venv
 source .venv/bin/activate
-pip install PyQt6 "privatiser>=0.6.0"
+pip install "PyQt6>=6.12.1" "privatiser>=0.6.0"
 
 python3 main.py
 ```
